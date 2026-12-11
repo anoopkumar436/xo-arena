@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="XO Arena — a clean, responsive Tic-Tac-Toe game. Play locally with a friend, switch themes, and track your wins.">
+  <title>XO Arena — Play. Compete. Win.</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-theme="black">
+  <main class="app-shell">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="XO Arena home">
+        <span class="brand-mark" aria-hidden="true">XO</span>
+        <span class="brand-copy">
+          <strong>XO Arena</strong>
+          <small>PLAY. COMPETE. WIN.</small>
+        </span>
+      </a>
+      <span class="header-pill"><span class="live-dot"></span> LOCAL GAME</span>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">THE CLASSIC GAME, REIMAGINED</p>
+      <h1 id="page-title">Ready for a <span>showdown?</span></h1>
+      <p class="hero-copy">Challenge a friend. Make your move. Own the board.</p>
+    </section>
+
+    <section class="game-layout" aria-label="Tic-Tac-Toe game">
+      <aside class="side-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">MATCH SCORE</p>
+            <h2>Scoreboard</h2>
+          </div>
+          <span class="score-icon" aria-hidden="true">🏆</span>
+        </div>
+        <div class="score-grid">
+          <div class="score-card score-x">
+            <span class="player-symbol">X</span>
+            <span class="player-name">PLAYER 1</span>
+            <strong id="score-x" aria-live="polite">0</strong>
+          </div>
+          <div class="score-card score-o">
+            <span class="player-symbol">O</span>
+            <span class="player-name">PLAYER 2</span>
+            <strong id="score-o" aria-live="polite">0</strong>
+          </div>
+          <div class="score-card score-draw">
+            <span class="player-symbol">＝</span>
+            <span class="player-name">DRAWS</span>
+            <strong id="score-draw" aria-live="polite">0</strong>
+          </div>
+        </div>
+
+        <div class="theme-section">
+          <p class="eyebrow">PERSONALISE YOUR ARENA</p>
+          <h2>Choose a theme</h2>
+          <div class="theme-options" role="group" aria-label="Choose color theme">
+            <button class="theme-button" type="button" data-theme="grey" aria-pressed="false">
+              <span class="theme-swatch swatch-grey"></span> Grey
+            </button>
+            <button class="theme-button" type="button" data-theme="white" aria-pressed="false">
+              <span class="theme-swatch swatch-white"></span> White
+            </button>
+            <button class="theme-button is-selected" type="button" data-theme="black" aria-pressed="true">
+              <span class="theme-swatch swatch-black"></span> Black
+            </button>
+          </div>
+        </div>
+
+        <div class="how-to">
+          <p class="eyebrow">HOW TO PLAY</p>
+          <p>Take turns placing X and O. The first player to connect three marks horizontally, vertically, or diagonally wins.</p>
+        </div>
+      </aside>
+
+      <section class="board-panel">
+        <div class="match-topline">
+          <div>
+            <p class="eyebrow">CURRENT MATCH</p>
+            <h2>Player vs Player</h2>
+          </div>
+          <span class="round-label" id="round-label">ROUND 01</span>
+        </div>
+
+        <div class="turn-banner" id="turn-banner" role="status" aria-live="polite">
+          <span class="turn-mark mark-x" id="turn-mark">X</span>
+          <span><strong id="turn-title">Player 1's turn</strong><small id="turn-subtitle">Make your move on the board</small></span>
+        </div>
+
+        <div class="board" id="board" role="group" aria-label="Tic-Tac-Toe board">
+          <button class="cell" type="button" data-cell="0" aria-label="Row 1, column 1, empty"></button>
+          <button class="cell" type="button" data-cell="1" aria-label="Row 1, column 2, empty"></button>
+          <button class="cell" type="button" data-cell="2" aria-label="Row 1, column 3, empty"></button>
+          <button class="cell" type="button" data-cell="3" aria-label="Row 2, column 1, empty"></button>
+          <button class="cell" type="button" data-cell="4" aria-label="Row 2, column 2, empty"></button>
+          <button class="cell" type="button" data-cell="5" aria-label="Row 2, column 3, empty"></button>
+          <button class="cell" type="button" data-cell="6" aria-label="Row 3, column 1, empty"></button>
+          <button class="cell" type="button" data-cell="7" aria-label="Row 3, column 2, empty"></button>
+          <button class="cell" type="button" data-cell="8" aria-label="Row 3, column 3, empty"></button>
+        </div>
+
+        <div class="game-actions">
+          <button class="button button-primary" id="new-game" type="button"><span aria-hidden="true">↻</span> New game</button>
+          <button class="button button-secondary" id="reset-score" type="button">Reset score</button>
+        </div>
+        <p class="game-note" id="game-note">Player 1 is X · Player 2 is O</p>
+      </section>
+    </section>
+
+    <section class="history-panel" aria-labelledby="history-title">
+      <div class="history-heading">
+        <div>
+          <p class="eyebrow">YOUR RECENT GAMES</p>
+          <h2 id="history-title">Match history</h2>
+        </div>
+        <button class="text-button" id="clear-history" type="button">Clear history</button>
+      </div>
+      <ol class="history-list" id="history-list">
+        <li class="empty-history">Your completed matches will appear here.</li>
+      </ol>
+    </section>
+
+    <footer class="site-footer">
+      <span>© <span id="year"></span> XO Arena</span>
+      <span>Made for friendly competition.</span>
+    </footer>
+  </main>
+
+  <noscript><div class="noscript">Please enable JavaScript to play XO Arena.</div></noscript>
+</body>
+</html>
